@@ -24,12 +24,31 @@ func main() {
 	var Gidra Monster = Monster{5,5,"Gidra_1",100, 100, 100}
 	fmt.Println(Gidra)
 
+	var s string
+	gameloop:
+		for ;;{
+			play(Geracl, Gidra)
+			s = ""
+			fmt.Scanln(&s)
+			switch s{
+			case "w":
+				Geracl.y--
+			case "s":
+				Geracl.y++
+			case "d":
+				Geracl.x++
+			case "a":
+				Geracl.x--
+			default:
+				break gameloop
+			}
+
+	}
 	
-	play()
 
 }
 
-func play() {
+func play(Gerakl Hero, Gidra Monster) {
 	var a [10][10]string
 
 	for i:=0; i<10; i++{
@@ -37,6 +56,9 @@ func play() {
 			a[i][j] = "  "
 		}
 	}
+
+	a[Gerakl.y][Gerakl.x] = "H"
+	a[Gidra.y][Gidra.x] = "M"
 
 	for i:=0; i<10; i++{
 		fmt.Println(a[i])
